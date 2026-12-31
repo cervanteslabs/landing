@@ -1,0 +1,115 @@
+@font-face{font-family:'Geist Serif';src:url('@fontsource-variable/geist-serif/files/geist-serif-latin-elsh-normal.woff2');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Signature;src:url('@fontsource/nothing-you-could-do/files/nothing-you-could-do-latin-400-normal.woff2');font-weight:400;font-display:swap}
+
+:root {
+  --paper: #fcfbf7;
+  --ink: #202127;
+  --blue: #2044bd;
+  --serif: 'Geist Serif', Georgia, serif;
+  --sans: DM, Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 20px/1.49 var(--serif);
+  letter-spacing: -.012em;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #dce5ff }
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: clamp(44px, 7vh, 105px) 0;
+  position: relative;
+}
+article { width: min(568px, 88vw) }
+header { text-align: center; margin-bottom: 42px }
+h1 {
+  margin: 13px 0 14px;
+  font: 400 clamp(42px, 5vw, 60px)/1.08 var(--serif);
+  letter-spacing: -.06em;
+}
+p { margin: 0; text-wrap: pretty }
+article p a { display: inline; font: inherit; text-decoration: underline; text-underline-offset: .15em }
+article > p + p { margin-top: 1em }
+footer, nav, a { display: flex; align-items: center }
+footer { margin-top: 36px; justify-content: space-between; gap: 18px }
+.signature {
+  font: 400 32px/1.25 Signature, cursive;
+  color: var(--blue);
+  letter-spacing: -.055em;
+  transform: rotate(-5deg);
+}
+a {
+  font: 500 15px/1.4 var(--sans);
+  color: var(--blue);
+  gap: 4px;
+  text-decoration: none;
+  min-height: 44px;
+}
+a:focus-visible { outline: 2px solid; outline-offset: 4px }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+a svg { transition: transform .2s }
+a:hover svg { transform: translate(2px,-2px) }
+.landscape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+  color: var(--blue);
+}
+.landscape img { position: absolute; height: auto }
+.mill {
+  width: min(49vw, 900px);
+  right: -9vw;
+  bottom: -3%;
+  opacity: .56;
+  mask-image: linear-gradient(to right, transparent 17%, black 47%);
+}
+.hills {
+  width: 96vw;
+  left: -6vw;
+  bottom: -4vw;
+  opacity: .64;
+  mask-image: linear-gradient(to right, black 13%, transparent 36%);
+}
+.wind { position: absolute; left: -3%; bottom: 32%; width: 24%; opacity: .42 }
+.wind path { stroke-dasharray: 0 600; animation: breeze 12s ease-in-out infinite }
+.wind path + path { animation-delay: .4s }
+@keyframes breeze {
+  0% { stroke-dasharray: 0 600; stroke-dashoffset: 0 }
+  25% { stroke-dasharray: 122 600 }
+  55%,100% { stroke-dashoffset: -560; stroke-dasharray: 0 600 }
+}
+@media (min-width: 721px) {
+  .landscape { mask-image: linear-gradient(to right, black, transparent calc(50% - 285px), transparent calc(50% + 285px), black) }
+}
+@media (max-width: 720px) {
+  body { font-size: 18px; line-height: 1.48 }
+  main { padding: 46px 0 max(155px,40vw) }
+  article { width: min(86vw, 500px) }
+  header { margin-bottom: 34px }
+  footer { margin-top: 26px; flex-wrap: wrap }
+  .signature { font-size: 26px }
+  a { font-size: 14px }
+  .mill { width: 86vw; right: -10vw; bottom: -5vw; opacity: .46; mask-image: linear-gradient(transparent, black 32%) }
+  .hills { width: 113vw; bottom: -5vw; left: -9vw }
+  .wind { width: 55vw; bottom: 19vw }
+}
+@media (max-width: 420px) {
+  .signature { font-size: 23px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  article { animation: arrive .7s ease-out both }
+  @keyframes arrive { from { opacity: 0; transform: translateY(8px) } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wind { display: none }
+  a svg { transition: none }
+}

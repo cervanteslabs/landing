@@ -1,0 +1,8 @@
+{
+  "name": "cervantes-web",
+  "compatibility_date": "2026-12-17",
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/", "/index.html"] },
+  "routes": [{ "pattern": "cervanteslabs.com", "custom_domain": true }],
+  "workers_dev": true
+}

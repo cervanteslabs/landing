@@ -1,0 +1,16 @@
+{
+  "name": "cervanteslabs-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/geist-serif": "^6.0.2",
+    "@fontsource/nothing-you-could-do": "^6.0.0",
+    "astro": "7.5.5"
+  }
+}

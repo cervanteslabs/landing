@@ -1,0 +1,81 @@
+---
+import {Image,getImage} from 'astro:assets'
+import mill from '../assets/mancha.png'
+import Icon from '../components/Icon.astro'
+import {description,discord,experiment,github,title} from '../content'
+import '../styles/site.css'
+
+const canonical = new URL('/', Astro.site)
+const preview = await getImage({src:mill, width:1200, height:630, format:'jpg', fit:'cover', position:'bottom'})
+const organization = {
+  '@type': 'ResearchOrganization',
+  '@id': new URL('#laboratorio', canonical).href,
+  name: 'CervantesLabs',
+  url: canonical.href,
+  description,
+  sameAs: [github],
+}
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebSite',
+      name: organization.name,
+      url: canonical.href,
+      inLanguage: 'es',
+      publisher: {'@id': organization['@id']},
+    },
+  ],
+}
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="canonical" href={canonical}/>
+  <meta name="robots" content="max-image-preview:large"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content={organization.name}/>
+  <meta property="og:locale" content="es_ES"/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={new URL(preview.src, canonical)}/>
+  <meta property="og:image:alt" content="Molinos de La Mancha dibujados en tinta azul"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+</head>
+<body>
+  <div class="landscape" aria-hidden="true">
+    {['hills','mill'].map(side=>(
+      <Image class={side} src={mill} alt="" format="webp" widths={[700,1080,1536]}
+        sizes={side==='hills'?'85vw':'(max-width: 720px) 86vw, 48vw'} quality={90} loading="eager"/>
+    ))}
+    <svg class="wind" viewBox="0 0 400 150" fill="none" stroke="currentColor">
+      <path d="M0 112 C130 135 207 22 270 61 S219 120 251 69 Q274 30 400 32"/>
+      <path d="M-20 126 Q72 143 191 78"/>
+    </svg>
+  </div>
+  <main>
+    <article aria-labelledby="title">
+      <header>
+        <h1 id="title">CervantesLabs</h1>
+      </header>
+      <p>Queremos que el próximo gran avance en inteligencia artificial nazca en España.</p>
+      <p>Por eso creamos CervantesLabs, un laboratorio abierto de investigación en IA donde entrenamos modelos de lenguaje desde cero.</p>
+      <p>En <a href={experiment}>Parámetro Golfo</a> probamos distintas arquitecturas para entender cómo entrenar modelos más eficientes. Publicamos el código y los resultados, incluso cuando una idea falla, para que cualquiera pueda repetir el experimento y llevarlo más lejos.</p>
+      <p>Si quieres formar parte de CervantesLabs, <a href={discord}>únete a nuestro Discord</a>.</p>
+      <footer>
+        <span class="signature">CervantesLabs</span>
+        <nav aria-label="Comunidad y código">
+          <a href={github}>GitHub <Icon/></a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
