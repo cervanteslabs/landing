@@ -16,4 +16,4 @@ Para generar la página estática en castellano, ejecuta `npm run build`. El dir
 
 Para desplegar en Cloudflare con el perfil de CervantesLabs, ejecuta `npm run build && npx wrangler@4 deploy --profile cervanteslabs`.
 
-La URL principal es [cervanteslabs.com](https://cervanteslabs.com/). El Worker redirige la portada HTTP y la dirección de workers.dev a HTTPS en el dominio principal. Los archivos estáticos se sirven desde Cloudflare. Si añades páginas públicas, incluye sus URL canónicas en `public/sitemap.xml`.
+La URL principal es [cervanteslabs.com](https://cervanteslabs.com/). El Worker redirige las solicitudes HTTP, de `www` y de `workers.dev` a HTTPS en el dominio principal con un 301 que conserva la ruta y los parámetros. Los archivos estáticos se sirven desde Cloudflare. Si añades páginas públicas, incluye sus URL canónicas en `public/sitemap.xml`.
